@@ -39,9 +39,6 @@ button,
 #custom-toolchest,
 #custom-term,
 #custom-files,
-#custom-edit,
-#custom-mail,
-#custom-web,
 #custom-lock,
 #custom-exit,
 #workspaces button {
@@ -63,6 +60,14 @@ button,
     padding: 0 4px;
 }
 
+/* The Toolchest is the panel's logo button: a mushroom, not a label. */
+#custom-toolchest {
+    font-family: "Noto Color Emoji";
+    font-size: 15pt;
+    min-width: 32px;
+    padding: 0 4px;
+}
+
 /* Occupied workspaces carry a heavier label; empty ones use ramp4 text. */
 #workspaces button.visible {
     font-weight: bold;
@@ -77,9 +82,6 @@ button,
 #custom-toolchest:hover,
 #custom-term:hover,
 #custom-files:hover,
-#custom-edit:hover,
-#custom-mail:hover,
-#custom-web:hover,
 #custom-lock:hover,
 #custom-exit:hover,
 button:hover {
@@ -102,9 +104,6 @@ button:hover {
 #custom-toolchest:active,
 #custom-term:active,
 #custom-files:active,
-#custom-edit:active,
-#custom-mail:active,
-#custom-web:active,
 #custom-lock:active,
 #custom-exit:active {
     background-color: #939193;

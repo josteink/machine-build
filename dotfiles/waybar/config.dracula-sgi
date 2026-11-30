@@ -7,9 +7,6 @@
         "custom/toolchest",
         "custom/term",
         "custom/files",
-        "custom/edit",
-        "custom/mail",
-        "custom/web",
         "hyprland/workspaces"
     ],
     "modules-right": [
@@ -32,7 +29,7 @@
         }
     },
     "custom/toolchest": {
-        "format": "Toolchest",
+        "format": "🍄",
         "tooltip": false,
         "on-click": "sh -c 'rofi -no-config -theme \"$HYPR_DOTFILES/rofi/dracula-sgi.rasi\" -show drun'"
     },
@@ -45,21 +42,6 @@
         "format": "Files",
         "tooltip": false,
         "on-click": "nautilus"
-    },
-    "custom/edit": {
-        "format": "Edit",
-        "tooltip": false,
-        "on-click": "sh -c 'exec \"$HOME/bin/emacs\"'"
-    },
-    "custom/mail": {
-        "format": "Mail",
-        "tooltip": false,
-        "on-click": "thunderbird"
-    },
-    "custom/web": {
-        "format": "Web",
-        "tooltip": false,
-        "on-click": "chromium"
     },
     "custom/lock": {
         "format": "Lock",
