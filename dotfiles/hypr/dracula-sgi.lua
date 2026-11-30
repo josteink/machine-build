@@ -70,6 +70,7 @@ if hasBevel or hasTitlebar then
             border_bevel = hasBevel,
             titlebar = hasTitlebar and {
                 enabled = true,
+                shine = 20,
                 height = 27,
                 font_family = "Nimbus Sans",
                 font_size = 15,
