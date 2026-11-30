@@ -7,6 +7,20 @@
 -- rofi/dracula-sgi.rasi, dunst/dunstrc.dracula-sgi,
 -- hyprlock.dracula-sgi.conf, kitty/dracula-sgi.conf.
 
+-- HyprDwm adds decoration:border_bevel and decoration:titlebar:*. Stock
+-- Hyprland rejects those keys, so probe before using them. This keeps the
+-- same file usable as the fallback config when the fork will not boot.
+local function hasConfig(key)
+    if not hl.get_config then
+        return false
+    end
+    local _, err = hl.get_config(key)
+    return err == nil
+end
+
+local hasBevel    = hasConfig("decoration:border_bevel")
+local hasTitlebar = hasConfig("decoration:titlebar:enabled")
+
 hl.config({
     general = {
         gaps_in = 3,
@@ -40,22 +54,6 @@ hl.config({
         },
 
         dim_inactive = false,
-
-        border_bevel = true,
-        titlebar = {
-            enabled = true,
-            height = 27,
-            font_family = "Nimbus Sans",
-            font_size = 15,
-            col = {
-                active = -1,        -- follow the active border colour
-                inactive = -1,      -- follow the inactive border colour
-            },
-            text_color          = 0xff282a36,
-            text_color_inactive = 0xff383a36,
-            text_shadow         = false,
-            close_button        = true,
-        },
     },
 
     misc = {
@@ -63,6 +61,30 @@ hl.config({
         disable_splash_rendering = true,
     },
 })
+
+-- Fork-only window chrome. The bevel gives the frame its 4Dwm ramp; the
+-- title bar is the same panel with a 15% shine and matching buttons.
+if hasBevel or hasTitlebar then
+    hl.config({
+        decoration = {
+            border_bevel = hasBevel,
+            titlebar = hasTitlebar and {
+                enabled = true,
+                height = 27,
+                font_family = "Nimbus Sans",
+                font_size = 15,
+                col = {
+                    active = -1,        -- follow the active border colour
+                    inactive = -1,      -- follow the inactive border colour
+                },
+                text_color          = 0xff282a36,
+                text_color_inactive = 0xff383a36,
+                text_shadow         = false,
+                close_button        = true,
+            } or nil,
+        },
+    })
+end
 
 hl.curve("linear", { type = "bezier", points = { {0, 0}, {1, 1} } })
 
@@ -85,15 +107,3 @@ hl.animation({ leaf = "workspaces",    enabled = true,  speed = 2.4, bezier = "l
 hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 2.4, bezier = "linear", style = "fade" })
 hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 2.4, bezier = "linear", style = "fade" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 2.4, bezier = "linear" })
-
--- Stock Hyprland has no decoration:border_bevel. Asking for it there is a config error.
-if hl.get_config then
-    local _, bevelErr = hl.get_config("decoration:border_bevel")
-    if bevelErr == nil then
-        hl.config({
-            decoration = {
-                border_bevel = true,
-            },
-        })
-    end
-end

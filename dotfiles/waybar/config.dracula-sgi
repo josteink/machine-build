@@ -72,26 +72,26 @@
         "on-click": "sh -c 'command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit'"
     },
     "cpu": {
-        "format": "cpu {usage}%",
+        "format": "CPU {usage}%",
         "tooltip": true
     },
     "memory": {
-        "format": "mem {}%"
+        "format": "MEM {}%"
     },
     "temperature": {
         "critical-threshold": 80,
         "format": "{temperatureC}°C"
     },
     "pulseaudio": {
-        "format": "vol {volume}%",
-        "format-muted": "vol mute",
+        "format": "VOL {volume}%",
+        "format-muted": "VOL MUTE",
         "on-click": "pavucontrol"
     },
     "network": {
         "format-wifi": "{essid}",
         "format-ethernet": "{ifname}",
         "format-linked": "{ifname}",
-        "format-disconnected": "offline",
+        "format-disconnected": "OFFLINE",
         "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
     },
     "battery": {
@@ -99,9 +99,9 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "bat {capacity}%",
-        "format-charging": "bat {capacity}% +",
-        "format-plugged": "bat {capacity}%",
+        "format": "BAT {capacity}%",
+        "format-charging": "BAT {capacity}% +",
+        "format-plugged": "BAT {capacity}%",
         "bat": "BAT0"
     },
     "clock": {

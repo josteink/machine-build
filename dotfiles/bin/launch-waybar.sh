@@ -1,29 +1,24 @@
 #!/bin/bash
 
 # Waybar lives next to this script in the dotfiles tree. HYPR_THEME=indigo
-# selects the SGI Indigo Magic panel, and HYPR_THEME=dracula-sgi selects the
-# Dracula-coloured SGI panel. Anything else, including an unset variable,
-# keeps the Dracula bar.
+# selects the legacy SGI Indigo Magic panel; everything else, including an
+# unset variable, uses the Dracula-SGI panel.
 
 DOTFILES="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 
-case "${HYPR_THEME:-dracula}" in
+case "${HYPR_THEME:-dracula-sgi}" in
     indigo)
         CONFIG="$DOTFILES/waybar/config.indigo"
         STYLE="$DOTFILES/waybar/style.indigo.css"
         ;;
-    dracula-sgi)
+    *)
         CONFIG="$DOTFILES/waybar/config.dracula-sgi"
         STYLE="$DOTFILES/waybar/style.dracula-sgi.css"
-        ;;
-    *)
-        CONFIG="$DOTFILES/waybar/config"
-        STYLE="$DOTFILES/waybar/style.css"
         ;;
 esac
 
 export HYPR_DOTFILES="$DOTFILES"
-export HYPR_THEME="${HYPR_THEME:-dracula}"
+export HYPR_THEME="${HYPR_THEME:-dracula-sgi}"
 
 CONFIG_FILES="$CONFIG $STYLE"
 

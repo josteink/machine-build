@@ -1,13 +1,21 @@
 /*
  * Dracula-SGI front panel.
- * Face #44475a, light bevel #aaacb4, dark bevel #282a36.
- * Wells #282a36, light #44475a, dark #21222c.
- * Accents: active blue #6272a4, inactive grey #939193, red #ff5555.
  *
- * The bar is a raised panel (light top/left, dark bottom/right). Buttons
- * are embossed: the outer 2px border sinks in (dark top/left, light
- * bottom/right) and the inner 1px shadow rises back out (light top/left,
- * dark bottom/right). Active buttons are pressed in again.
+ * The bar uses the same Motif language as the fork's window frames:
+ *   inactive frame face   #939193
+ *   active frame face     #6272a4
+ *   desktop / well        #282a36
+ *   red                   #ff5555
+ *
+ * Every bevel is a two-pixel 4Dwm ramp, exactly like a title bar button:
+ * raised   top/left ramp0 then ramp1, bottom/right ramp5 then ramp4.
+ * sunken   top/left ramp5 then ramp4, bottom/right ramp0 then ramp1.
+ * The shine is the title bar's 15% blend toward white, run from the top
+ * edge down to the face colour.
+ *
+ * The outer panel is raised, app and workspace buttons are raised plates,
+ * status modules are sunken wells, and the current workspace is a sunken
+ * blue plate (the active window face).
  */
 
 * {
@@ -18,11 +26,13 @@
 }
 
 window#waybar {
-    background-color: #44475a;
-    color: #f8f8f2;
+    background-color: #939193;
+    background-image: linear-gradient(to bottom, #a3a1a3, #939193);
+    color: #282a36;
     border-style: solid;
     border-width: 2px;
-    border-color: #aaacb4 #282a36 #282a36 #aaacb4; /* raised outer panel */
+    border-color: #cecdce #585758 #585758 #cecdce; /* raised ramp0/ramp5 */
+    box-shadow: inset 1px 1px 0 #b1afb1, inset -1px -1px 0 #757475; /* ramp1/ramp4 */
 }
 
 button,
@@ -35,23 +45,34 @@ button,
 #custom-lock,
 #custom-exit,
 #workspaces button {
-    background-color: #44475a;
-    color: #f8f8f2;
+    background-color: #939193;
+    background-image: linear-gradient(to bottom, #a3a1a3, #939193); /* 15% shine */
+    color: #282a36;
     border-style: solid;
     border-width: 2px;
-    border-color: #282a36 #aaacb4 #aaacb4 #282a36; /* outer: sink in */
-    box-shadow: inset 1px 1px 0 #aaacb4, inset -1px -1px 0 #282a36; /* inner: rise out */
+    border-color: #cecdce #585758 #585758 #cecdce; /* raised ramp0/ramp5 */
+    box-shadow: inset 1px 1px 0 #b1afb1, inset -1px -1px 0 #757475; /* ramp1/ramp4 */
     border-radius: 0;
-    padding: 0 8px;
+    padding: 0 10px;
     margin: 4px 2px;
+    min-height: 34px;
 }
 
 #workspaces button {
-    min-width: 22px;
+    min-width: 26px;
     padding: 0 4px;
 }
 
-/* Hover is the pressed state: reverse the inner rise. */
+/* Occupied workspaces carry a heavier label; empty ones use ramp4 text. */
+#workspaces button.visible {
+    font-weight: bold;
+}
+
+#workspaces button.empty {
+    color: #757475;
+}
+
+/* Hover lights the face without pressing the button. */
 #workspaces button:hover,
 #custom-toolchest:hover,
 #custom-term:hover,
@@ -62,17 +83,18 @@ button,
 #custom-lock:hover,
 #custom-exit:hover,
 button:hover {
-    background: #3b3e4f;
-    box-shadow: inset 1px 1px 0 #282a36, inset -1px -1px 0 #aaacb4;
+    background-color: #a3a1a3;
+    background-image: none;
 }
 
-/* The current workspace is a pressed blue plate. */
+/* The current workspace is a pressed blue plate (active window face). */
 #workspaces button.active,
 #workspaces button.focused {
     background-color: #6272a4;
+    background-image: linear-gradient(to bottom, #7987b1, #6272a4); /* 15% shine */
     color: #282a36;
-    border-color: #282a36 #aaacb4 #aaacb4 #282a36;
-    box-shadow: inset 1px 1px 0 #282a36, inset -1px -1px 0 #b8bfd6;
+    border-color: #3a4462 #b8bfd6 #b8bfd6 #3a4462; /* sunken ramp5/ramp0 */
+    box-shadow: inset 1px 1px 0 #4e5b83, inset -1px -1px 0 #8d99bd; /* ramp4/ramp1 */
 }
 
 /* Click feedback on the app buttons and workspaces. */
@@ -85,15 +107,18 @@ button:hover {
 #custom-web:active,
 #custom-lock:active,
 #custom-exit:active {
-    background-color: #3b3e4f;
-    box-shadow: inset 1px 1px 0 #282a36, inset -1px -1px 0 #aaacb4;
+    background-color: #939193;
+    background-image: none;
+    border-color: #585758 #cecdce #cecdce #585758; /* sunken ramp5/ramp0 */
+    box-shadow: inset 1px 1px 0 #757475, inset -1px -1px 0 #b1afb1; /* ramp4/ramp1 */
 }
 
 #workspaces button.urgent {
     background-color: #ff5555;
+    background-image: linear-gradient(to bottom, #ff6f6f, #ff5555);
     color: #282a36;
-    border-color: #992222 #ff8888 #ff8888 #992222;
-    box-shadow: inset 1px 1px 0 #ff8888, inset -1px -1px 0 #992222;
+    border-color: #ffb2b2 #993333 #993333 #ffb2b2; /* raised ramp0/ramp5 */
+    box-shadow: inset 1px 1px 0 #ff8484, inset -1px -1px 0 #cc4444; /* ramp1/ramp4 */
 }
 
 #clock,
@@ -108,10 +133,12 @@ button:hover {
     color: #f8f8f2;
     border-style: solid;
     border-width: 2px;
-    border-color: #21222c #44475a #44475a #21222c; /* sunken well */
+    border-color: #585758 #cecdce #cecdce #585758; /* sunken ramp5/ramp0 */
+    box-shadow: inset 1px 1px 0 #757475, inset -1px -1px 0 #b1afb1; /* ramp4/ramp1 */
     border-radius: 0;
-    padding: 0 8px;
+    padding: 0 10px;
     margin: 4px 2px;
+    min-height: 34px;
 }
 
 #battery.charging,
@@ -125,16 +152,19 @@ button:hover {
 #network.disconnected,
 #temperature.critical {
     background-color: #ff5555;
+    background-image: linear-gradient(to bottom, #ff6f6f, #ff5555);
     color: #282a36;
-    border-color: #ff8888 #992222 #992222 #ff8888;
+    border-color: #ffb2b2 #993333 #993333 #ffb2b2;
+    box-shadow: inset 1px 1px 0 #ff8484, inset -1px -1px 0 #cc4444;
 }
 
 tooltip,
 tooltip label {
-    background-color: #44475a;
-    color: #f8f8f2;
+    background-color: #939193;
+    color: #282a36;
     border-style: solid;
     border-width: 2px;
-    border-color: #aaacb4 #282a36 #282a36 #aaacb4;
+    border-color: #cecdce #585758 #585758 #cecdce;
+    box-shadow: inset 1px 1px 0 #b1afb1, inset -1px -1px 0 #757475;
     border-radius: 0;
 }

@@ -3,11 +3,10 @@
 
 -- You can split this into multiple files and require() them (recommended for larger configs)
 
--- "dracula" is the daily desktop. "indigo" is the SGI Indigo Magic skin
--- in indigo.lua, waybar/config.indigo, and the sibling dunst/rofi/hyprlock
--- files. "dracula-sgi" is the same SGI geometry with the Dracula palette.
--- Kitty picks its colours from kitty/$HYPR_THEME.conf.
--- A new Hyprland session picks the skin up. A reload updates frames only.
+-- Dracula-SGI is the only skin: SGI 4Dwm geometry with the Dracula palette.
+-- The skinned helpers (waybar, rofi, dunst, hyprlock, kitty) read
+-- HYPR_THEME. dracula-sgi.lua probes for HyprDwm at load time, so this file
+-- is also safe to use unchanged when falling back to stock Hyprland.
 local theme = "dracula-sgi"
 
 local function shell_quote(s)
@@ -67,23 +66,9 @@ hl.config({
 
 local terminal = "kitty"
 local fileManager = "nautilus"
-local menu
-local lockCmd
-local dunstCmd
-
-if theme == "indigo" then
-    menu = "rofi -no-config -theme " .. shell_quote(dotfiles .. "/rofi/indigo.rasi") .. " -show drun"
-    lockCmd = "hyprlock -c " .. shell_quote(hyprDir .. "/hyprlock.indigo.conf")
-    dunstCmd = "dunst -conf " .. shell_quote(dotfiles .. "/dunst/dunstrc.indigo")
-elseif theme == "dracula-sgi" then
-    menu = "rofi -no-config -theme " .. shell_quote(dotfiles .. "/rofi/dracula-sgi.rasi") .. " -show drun"
-    lockCmd = "hyprlock -c " .. shell_quote(hyprDir .. "/hyprlock.dracula-sgi.conf")
-    dunstCmd = "dunst -conf " .. shell_quote(dotfiles .. "/dunst/dunstrc.dracula-sgi")
-else
-    menu = 'rofi --font "Hack 13" -show drun'
-    lockCmd = "hyprlock"
-    dunstCmd = "dunst"
-end
+local menu = "rofi -no-config -theme " .. shell_quote(dotfiles .. "/rofi/dracula-sgi.rasi") .. " -show drun"
+local lockCmd = "hyprlock -c " .. shell_quote(hyprDir .. "/hyprlock.dracula-sgi.conf")
+local dunstCmd = "dunst -conf " .. shell_quote(dotfiles .. "/dunst/dunstrc.dracula-sgi")
 
 -------------------
 ---- AUTOSTART ----
@@ -97,11 +82,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-clip-persist --clipboard regular")
     hl.exec_cmd("hypridle")
     hl.exec_cmd(dunstCmd)
-    if theme == "indigo" then
-        hl.exec_cmd("swaybg -c '#202452'")
-    elseif theme == "dracula-sgi" then
-        hl.exec_cmd("swaybg -c '#282a36'")
-    end
+    hl.exec_cmd("swaybg -c '#282a36'")
 
     -- Populate workspaces
     hl.exec_cmd("chromium")
@@ -125,85 +106,7 @@ hl.env("HYPR_DOTFILES", dotfiles)
 ---- LOOK AND FEEL ----
 -----------------------
 
-if theme == "indigo" then
-    dofile(hyprDir .. "/indigo.lua")
-elseif theme == "dracula-sgi" then
-    dofile(hyprDir .. "/dracula-sgi.lua")
-else
-
-hl.config({
-    general = {
-        gaps_in  = 5,
-        gaps_out = 8,
-        border_size = 2,
-
-        col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
-            inactive_border = "rgba(595959aa)",
-        },
-
-        resize_on_border = false,
-        allow_tearing    = false,
-        layout           = "dwindle",
-    },
-
-    decoration = {
-        rounding       = 10,
-        rounding_power = 2,
-
-        active_opacity   = 1.0,
-        inactive_opacity = 1.0,
-
-        shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = "rgba(1a1a1aee)",
-        },
-
-        blur = {
-            enabled  = true,
-            size     = 3,
-            passes   = 1,
-            vibrancy = 0.1696,
-        },
-    },
-})
-
--- Animations (curves + animations)
-hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}    } })
-hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}       } })
-hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}    } })
-hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
-
-hl.animation({ leaf = "global",        enabled = true, speed = 0.8,  bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true, speed = 2.16, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true, speed = 1.92, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windowsIn",     enabled = true, speed = 1.64, bezier = "easeOutQuint", style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true, speed = 0.6,  bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true, speed = 0.69, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true, speed = 0.58, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true, speed = 1.21, bezier = "quick" })
-hl.animation({ leaf = "layers",        enabled = true, speed = 1.52, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true, speed = 0.8,  bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true, speed = 0.6,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 0.72, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 0.56, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 0.78, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 0.48, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 0.78, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 2.8,  bezier = "quick" })
-
--- Misc
-hl.config({
-    misc = {
-        force_default_wallpaper = -1,
-        disable_hyprland_logo   = false,
-    },
-})
-
-end
+dofile(hyprDir .. "/dracula-sgi.lua")
 
 -- The d-menu (rofi, Super+D) should appear and disappear instantly.
 -- This targets only rofi's layer surface; other layers (dunst, waybar)
