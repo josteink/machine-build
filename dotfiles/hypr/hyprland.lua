@@ -351,6 +351,8 @@ hl.window_rule({
 })
 
 -- App-specific rules
+-- No "silent" flag: when one of these opens on another workspace,
+-- Hyprland switches to that workspace so the new window is visible.
 hl.window_rule({
     name  = "browser",
     match = { class = "^(firefox|chromium)$" },
@@ -360,23 +362,23 @@ hl.window_rule({
 hl.window_rule({
     name  = "chat",
     match = { class = "Element" },
-    workspace = "2 silent",
+    workspace = 2,
 })
 
 hl.window_rule({
     name  = "dev",
     match = { class = "emacs" },
-    workspace = "3 silent",
+    workspace = 3,
 })
 
 hl.window_rule({
     name  = "term",
     match = { class = "kitty" },
-    workspace = "4 silent",
+    workspace = 4,
 })
 
 hl.window_rule({
     name  = "mail",
     match = { class = "org.mozilla.Thunderbird" },
-    workspace = "5 silent",
+    workspace = 5,
 })
